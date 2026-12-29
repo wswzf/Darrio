@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f0" id="meta-theme-color">
+  <title>Darrio · 给手机端 Claude 单独、可控、可核验的连接</title>
+  <meta name="description" content="Darrio（app.darrio.guard）是一款面向 Android 的独立网络隔离与照片隐私工具。免 Root 专管 Claude 分应用 VPN，严格固化 8 条原始分流规则，固定/动态 IP 监测与黑洞熔断，支持独立工作资料与本地照片隐私洗白。免费开源，无需注册。">
+  <meta property="og:title" content="Darrio · 给手机端 Claude 单独、可控、可核验的连接">
+  <meta property="og:description" content="免 Root · Android 8.0–17 · 严格固化 8 条原始分流规则 · 7µs 本地熔断开关 · 九页全彩图文使用手册 · 免费开源">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/darrio-icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/darrio.svg">
+  <link rel="apple-touch-icon" href="assets/darrio-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('darrio-theme');
+        if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      }catch(e){}
+    })();
+  </script>
+</head>
+<body>
+  <!-- 顶部实时阅读进度流光条 -->
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-bar"></div></div>
+
+  <!-- 微信 / QQ 内置浏览器拦截引导条（自动检测显示） -->
+  <div class="inapp-banner" id="inapp-banner" hidden role="alert">
+    <div class="wrap inapp-inner">
+      <div class="inapp-text">
+        <span class="inapp-badge">提示</span>
+        检测到当前在微信 / QQ 内置浏览器中打开，直接下载 APK 可能被拦截。请点击右上角 <strong>「···」</strong> 选择 <strong>在默认浏览器中打开</strong>。
+      </div>
+      <button class="inapp-close" id="inapp-close" aria-label="关闭提示">知道了</button>
+    </div>
+  </div>
+
+  <!-- 氛围流体光晕与细纸纹层 -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- SVG 图标库 -->
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="ic-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ic-external" viewBox="0 0 24 24"><path d="M14 5h5v5m0-5L10 14M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22c-5.2-2-8-6-8-12V6l8-4 8 4v4c0 6-2.8 10-8 12Zm-3.5-9.8 2.6 2.6 4.9-5.2"/></symbol>
+    <symbol id="ic-route" viewBox="0 0 24 24"><path d="M12 21v-5.2Q12 12 6.5 9V4m5.5 11.8Q12 12 17.5 9V4M4 6.5 6.5 4 9 6.5m6 0L17.5 4 20 6.5"/></symbol>
+    <symbol id="ic-nodes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7.5 3.2 3m6.8-3-3.2 3M7 16.5l3.2-3m6.8 3-3.2-3"/></symbol>
+    <symbol id="ic-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4.5 16.5 5-5 3 3 3-3 4 4"/><circle cx="15.5" cy="9" r="1.2"/></symbol>
+    <symbol id="ic-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-9-1.5v3"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 9.5 1.8 1.8 3.2-3.3M8.5 15h7"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Zm0 14A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
+    <symbol id="ic-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2M11 8v6M8 11h6"/></symbol>
+    <symbol id="ic-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="ic-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="ic-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4m-7 4h3m4-7v.01M21 21v.01"/></symbol>
+    <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <!-- 悬浮磨砂玻璃导航栏 -->
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Darrio 首页">
+        <img src="assets/darrio.svg" width="34" height="34" alt="Darrio 图标" class="brand-icon">
+        <span class="brand-name">Darrio</span>
+        <span class="brand-ver">v1.0.1</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="#features">核心特性</a>
+        <a href="#handbook">九页手册</a>
+        <a href="#rules">分流规则</a>
+        <a href="#download">全版本下载</a>
+        <a href="#verification">测试验收</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="切换明暗主题" title="切换浅色 / 深色主题">
+          <svg class="sun-icon"><use href="#ic-sun"/></svg>
+          <svg class="moon-icon"><use href="#ic-moon"/></svg>
+        </button>
+        <a class="gh-pill" href="https://github.com/wswzf/Darrio" target="_blank" rel="noopener noreferrer" aria-label="前往 GitHub 开源仓库">
+          <svg><use href="#ic-github"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="nav-cta magnetic" href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-arm64-v8a.apk" data-download-file="Darrio-1.0.1-arm64-v8a.apk" data-download-size="50.8 MB" data-download-sha="d12e52b94a8108a4671619840fe311bb3ce242242ea254d1652756f8740b27c6">
+          <svg><use href="#ic-download"/></svg>
+          <span>一键下载</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="打开导航菜单" aria-expanded="false">
+          <svg><use href="#ic-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端抽屉导航 -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#features">核心特性</a>
+      <a href="#handbook">九页图文手册</a>
+      <a href="#rules">8 条分流规则</a>
+      <a href="#download">全版本下载</a>
+      <a href="#verification">测试验收</a>
+      <a href="#faq">常见问题与隐私</a>
+      <a href="https://github.com/wswzf/Darrio" target="_blank" rel="noopener noreferrer">前往 GitHub 仓库 ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 1. HERO 震撼首屏 ==================== -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="status-pill reveal">
+          <span class="pulse-dot"></span>
+          <span>Android 8.0 – 17</span>
+          <span class="sep">·</span>
+          <span>免 Root</span>
+          <span class="sep">·</span>
+          <span>免费开源 · 无需注册</span>
+        </div>
+
+        <h1 class="hero-title reveal" style="--d:80ms">
+          给手机端 Claude<br>
+          <span class="title-accent">单独、可控、可核验。</span>
+        </h1>
+
+        <p class="hero-desc reveal" style="--d:160ms">
+          仅将当前空间中的官方 <code>com.anthropic.claude</code> 加入 VPN，微信与支付宝等日常应用完全隔离。逐字节固化 <strong>8 条原始分流规则</strong>，集成固定 / 动态出口监测、<strong>7 µs 本地熔断开关</strong>、独立工作资料与发图前照片隐私洗白。
+        </p>
+
+        <div class="hero-cta-row reveal" style="--d:240ms">
+          <a class="btn btn-primary btn-shimmer magnetic" id="hero-primary-dl"
+             href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-arm64-v8a.apk"
+             data-download-file="Darrio-1.0.1-arm64-v8a.apk"
+             data-download-size="50.8 MB"
+             data-download-sha="d12e52b94a8108a4671619840fe311bb3ce242242ea254d1652756f8740b27c6">
+            <svg><use href="#ic-download"/></svg>
+            <span class="btn-label">
+              <strong>一键下载安卓版</strong>
+              <small id="hero-dl-sub">ARM64 推荐 · v1.0.1 · 50.8 MB</small>
+            </span>
+          </a>
+
+          <a class="btn btn-secondary magnetic" href="#handbook">
+            <svg><use href="#ic-book"/></svg>
+            <span>阅读九页手册</span>
+          </a>
+
+          <a class="btn btn-ghost magnetic" href="https://github.com/wswzf/Darrio" target="_blank" rel="noopener noreferrer">
+            <svg><use href="#ic-github"/></svg>
+            <span>GitHub 仓库</span>
+          </a>
+        </div>
+
+        <div class="hero-meta reveal" style="--d:320ms">
+          <span>点击即原地开始下载，无需跳转页面</span>
+          <span class="sep">·</span>
+          <a href="#download" class="inline-accent">查看通用版 / 其他架构 / SHA-256</a>
+          <span class="sep">·</span>
+          <a href="files/Darrio-guide.pdf" download="Darrio-guide.pdf" class="inline-accent">下载 PDF 手册 (1.9 MB)</a>
+        </div>
+
+        <!-- 截图场景切换条（覆盖 6 大核心页面） -->
+        <div class="screen-tabs reveal" style="--d:380ms" role="tablist" aria-label="切换应用界面预览">
+          <button class="screen-tab is-active" role="tab" aria-selected="true" data-screen="home" data-caption="连接概览 · 同心刻度守护开关与实时出口核对">
+            <svg><use href="#ic-shield"/></svg><span>概览</span>
+          </button>
+          <button class="screen-tab" role="tab" aria-selected="false" data-screen="rules" data-caption="8 条原始分流 · 逐字节只读锁定，订阅不可覆盖">
+            <svg><use href="#ic-route"/></svg><span>分流</span>
+          </button>
+          <button class="screen-tab" role="tab" aria-selected="false" data-screen="nodes" data-caption="节点管理 · 相机/相册/文件/分享多入口导入">
+            <svg><use href="#ic-nodes"/></svg><span>节点</span>
+          </button>
+          <button class="screen-tab" role="tab" aria-selected="false" data-screen="check" data-caption="环境自检 · 时区/语言/定位/后台一键核对跳转">
+            <svg><use href="#ic-check"/></svg><span>自检</span>
+          </button>
+          <button class="screen-tab" role="tab" aria-selected="false" data-screen="photo" data-caption="照片隐私 · 本地像素重绘彻底剥离 GPS 与 EXIF">
+            <svg><use href="#ic-photo"/></svg><span>照片</span>
+          </button>
+          <button class="screen-tab" role="tab" aria-selected="false" data-screen="work" data-caption="工作资料 · 与个人空间应用、数据与 VPN 隔离">
+            <svg><use href="#ic-work"/></svg><span>空间</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 右侧：动态日冕轨道 + 3D 交互真机样机 -->
+      <div class="hero-stage reveal" style="--d:160ms">
+        <div class="corona-stage" aria-hidden="true">
+          <div class="corona-glow"></div>
+          <div class="corona-ring ring-outer"></div>
+          <div class="corona-ring ring-ticks"></div>
+          <div class="corona-ring ring-inner"></div>
+          <div class="corona-pulse" id="corona-pulse"></div>
+        </div>
+
+        <!-- 浮动特性微卡片（视差悬浮） -->
+        <div class="float-chip chip-1" data-parallax="18">
+          <span class="chip-dot green"></span>
+          <div>
+            <strong>7 µs 熔断开关</strong>
+            <small>主进程独立持有 PacketGate</small>
+          </div>
+        </div>
+        <div class="float-chip chip-2" data-parallax="-22">
+          <span class="chip-dot terra"></span>
+          <div>
+            <strong>15 组系统全通</strong>
+            <small>Android 8.0 至 17 实测</small>
+          </div>
+        </div>
+        <div class="float-chip chip-3" data-parallax="14">
+          <span class="chip-dot ink"></span>
+          <div>
+            <strong>1486 字节锁定</strong>
+            <small>8 条原始规则逐字节一致</small>
+          </div>
+        </div>
+
+        <!-- 3D 倾斜手机框 -->
+        <div class="phone-tilt-wrap" id="phone-tilt">
+          <div class="phone-frame">
+            <div class="phone-glare" id="phone-glare" aria-hidden="true"></div>
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <img id="hero-screen-a" class="screen-img is-visible" src="assets/screens/home.webp" alt="Darrio 应用界面预览" width="1080" height="2400">
+              <img id="hero-screen-b" class="screen-img" src="assets/screens/rules.webp" alt="" width="1080" height="2400" aria-hidden="true">
+            </div>
+          </div>
+          <p class="screen-caption" id="screen-caption">连接概览 · 同心刻度守护开关与实时出口核对</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 为什么做 Darrio · 三大痛点直击 ==================== -->
+    <section class="pain-strip">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">为什么做 DARRIO</p>
+            <h2>把免 Root 下的每一道防线，落到实处。</h2>
+          </div>
+          <p class="head-sub">底层将 Xray 运行在独立 <code>:engine</code> 进程，由主进程独自持有系统 VPN 与本地丢包开关；系统限制的权限则通过「自动检测 + 一键跳转 + 强停核对」形成闭环。</p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card spotlight reveal" style="--d:0ms">
+            <span class="pain-num">01</span>
+            <h3>彻底告别流量混跑与规则失效</h3>
+            <p>普通全局代理把微信、支付宝和 Claude 混在一条链路里，且容易被机场订阅覆盖路由。Darrio 只接管官方 <code>com.anthropic.claude</code>，内置 8 条规则只读锁定，订阅无法篡改。</p>
+          </article>
+          <article class="pain-card spotlight reveal" style="--d:100ms">
+            <span class="pain-num">02</span>
+            <h3>防止断网漂移与手误直连</h3>
+            <p>节点波动、出口 IP 变化、或未强停 Claude 就直接切节点 / 关 VPN，都会暴露直连流量。Darrio 异常时保持 VPN 隧道不断开并瞬间关闸丢包，切节点前强制核对系统强停状态。</p>
+          </article>
+          <article class="pain-card spotlight reveal" style="--d:200ms">
+            <span class="pain-num">03</span>
+            <h3>堵住环境疏漏与原图定位泄露</h3>
+            <p>忘记检查时区、语言、定位、SIM 卡与后台保活，或直接发送带 GPS / 机型信息的原图？连接前一键自检跳转系统页，发图前本地像素重绘彻底剥离元数据。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 核心功能 BENTO 交互矩阵 ==================== -->
+    <section class="section wrap" id="features">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">核心架构与能力</p>
+          <h2>七大模块协同守护，<br class="mob-br">每一步都可亲眼验证。</h2>
+        </div>
+        <a class="link-arrow" href="https://github.com/wswzf/Darrio#三核心功能一览" target="_blank" rel="noopener noreferrer">
+          <span>在 GitHub 查看完整架构说明</span>
+          <svg><use href="#ic-external"/></svg>
+        </a>
+      </div>
+
+      <div class="bento-grid">
+        <!-- 卡片 A：分应用白名单 & 流量隔离动态演示（大卡 2 列） -->
+        <article class="bento-card bento-wide spotlight reveal">
+          <div class="card-top">
+            <div class="badge-icon sage"><svg><use href="#ic-shield"/></svg></div>
+            <span class="card-tag">分应用白名单 · 免 Root</span>
+          </div>
+          <h3>只管官方 Claude，不碰微信与日常应用</h3>
+          <p>严格锁定当前空间中的 <code>com.anthropic.claude</code> 包名，日常聊天、支付与国内 App 丝滑直连不绕路；更支持一键创建 <strong>Android 独立工作资料（Work Profile）</strong>，把应用、登录数据与 VPN 与个人空间彻底隔离。</p>
+
+          <!-- 动态粒子分流示意图 -->
+          <div class="flow-demo" aria-label="分应用流量隔离动态演示">
+            <div class="flow-row flow-claude">
+              <div class="flow-app"><span class="app-pill claude">Claude</span><small>com.anthropic.claude</small></div>
+              <div class="flow-pipe">
+                <span class="pipe-track"></span>
+                <span class="packet p1"></span>
+                <span class="packet p2"></span>
+                <span class="packet p3"></span>
+              </div>
+              <div class="flow-dest dest-vpn">Darrio 专属 VPN 隧道</div>
+            </div>
+            <div class="flow-row flow-local">
+              <div class="flow-app"><span class="app-pill local">微信 / 支付宝</span><small>同空间日常应用</small></div>
+              <div class="flow-pipe bypass">
+                <span class="pipe-track"></span>
+                <span class="packet p1"></span>
+                <span class="packet p2"></span>
+              </div>
+              <div class="flow-dest dest-direct">本地网络直连 · 零干扰</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 B：交互式熔断与安全状态机演示 -->
+        <article class="bento-card spotlight reveal" style="--d:80ms">
+          <div class="card-top">
+            <div class="badge-icon terra"><svg><use href="#ic-bolt"/></svg></div>
+            <span class="card-tag">交互体验 · 点击切换状态</span>
+          </div>
+          <h3>固定 / 动态 IP 监测与 7 µs 黑洞熔断</h3>
+          <p>固定模式绑定首次出口，异动即刻阻断；动态模式允许换出口但绝不自动切节点。切换节点前先阻断并核对 <code>FLAG_STOPPED</code>。</p>
+
+          <div class="fsm-widget" id="fsm-widget">
+            <div class="fsm-display" id="fsm-display" data-state="protected">
+              <div class="fsm-led"></div>
+              <div class="fsm-info">
+                <strong id="fsm-title">保护已开启</strong>
+                <span id="fsm-desc">出口 IP 已锁定 · 延迟 142ms · 每 5s 探测</span>
+              </div>
+            </div>
+            <div class="fsm-controls" role="group" aria-label="模拟状态切换">
+              <button class="fsm-btn is-active" data-fsm="protected">正常保护</button>
+              <button class="fsm-btn" data-fsm="blocked">出口异动熔断</button>
+              <button class="fsm-btn" data-fsm="stopping">切节点强停核对</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 C：照片隐私洗白对比滑块交互 -->
+        <article class="bento-card spotlight reveal" style="--d:120ms">
+          <div class="card-top">
+            <div class="badge-icon sage"><svg><use href="#ic-photo"/></svg></div>
+            <span class="card-tag">本地重绘 · 单次最多 20 张</span>
+          </div>
+          <h3>发图前本地像素重绘，彻底洗白 GPS</h3>
+          <p>从相册直接分享给 Darrio 即可检查位置、机型和拍摄时间，纯像素重新编码生成干净副本并复检，原图完整保留。</p>
+
+          <!-- 可互动清洗对比器 -->
+          <div class="exif-cleaner" id="exif-cleaner">
+            <div class="exif-compare" id="exif-compare">
+              <div class="exif-layer exif-dirty">
+                <span class="exif-tag dirty">原图 · 含敏感元数据</span>
+                <ul>
+                  <li><b>GPS 坐标</b><code>31.2304° N, 121.4737° E</code></li>
+                  <li><b>拍摄设备</b><code>Android Camera · 24mm f/1.8</code></li>
+                  <li><b>拍摄时间</b><code>2026-12-29 14:20:08 +0800</code></li>
+                </ul>
+              </div>
+              <div class="exif-layer exif-clean" id="exif-clean-layer">
+                <span class="exif-tag clean">干净副本 · 0 项元数据</span>
+                <ul>
+                  <li><b>GPS 坐标</b><code>已彻底移除 ✓</code></li>
+                  <li><b>拍摄设备</b><code>已彻底移除 ✓</code></li>
+                  <li><b>拍摄时间</b><code>已彻底移除 ✓</code></li>
+                </ul>
+              </div>
+              <div class="exif-beam" id="exif-beam" aria-hidden="true"></div>
+            </div>
+            <button class="clean-trigger" id="clean-trigger" type="button">
+              <svg><use href="#ic-shield"/></svg>
+              <span>点击演示一键洗白</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 卡片 D：全协议广泛兼容 & 单机多入口导入（2 列） -->
+        <article class="bento-card bento-wide spotlight reveal" style="--d:160ms">
+          <div class="card-top">
+            <div class="badge-icon terra"><svg><use href="#ic-nodes"/></svg></div>
+            <span class="card-tag">单台手机无相机权限也能导入</span>
+          </div>
+          <h3>25+ 代理协议支持，相机 / 相册 / 文件 / 分享全打通</h3>
+          <p>支持相机扫码、相册截图选图、系统文件导入、从其他应用分享、单条或批量粘贴链接 / Base64、Clash/Mihomo YAML、Xray / sing-box JSON、HTTPS 订阅（绝不覆盖内置规则）与手动填写；预览确认后加密入库。</p>
+
+          <!-- 协议双轨无限丝滑跑马灯 -->
+          <div class="marquee-wrap" aria-label="支持的代理协议列表">
+            <div class="marquee-track">
+              <div class="marquee-group">
+                <span>VLESS REALITY</span><span>VMess AEAD</span><span>Trojan</span><span>Shadowsocks 2022</span>
+                <span>Hysteria 2</span><span>TUIC 5</span><span>AnyTLS</span><span>WireGuard</span>
+                <span>Naïve HTTPS &amp; QUIC (Go)</span><span>Snell 1–6</span><span>ShadowTLS</span><span>MASQUE</span>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <span>VLESS REALITY</span><span>VMess AEAD</span><span>Trojan</span><span>Shadowsocks 2022</span>
+                <span>Hysteria 2</span><span>TUIC 5</span><span>AnyTLS</span><span>WireGuard</span>
+                <span>Naïve HTTPS &amp; QUIC (Go)</span><span>Snell 1–6</span><span>ShadowTLS</span><span>MASQUE</span>
+              </div>
+            </div>
+            <div class="marquee-track reverse">
+              <div class="marquee-group">
+                <span>SOCKS 4 / 4a / 5</span><span>HTTP / HTTPS</span><span>ShadowsocksR</span><span>SSH 公钥校验</span>
+                <span>OpenVPN</span><span>OpenConnect</span><span>Mieru</span><span>TrustTunnel</span>
+                <span>ShadowQUIC</span><span>Sudoku</span><span>GOST Relay</span><span>XHTTP / gRPC / WS / H2</span>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <span>SOCKS 4 / 4a / 5</span><span>HTTP / HTTPS</span><span>ShadowsocksR</span><span>SSH 公钥校验</span>
+                <span>OpenVPN</span><span>OpenConnect</span><span>Mieru</span><span>TrustTunnel</span>
+                <span>ShadowQUIC</span><span>Sudoku</span><span>GOST Relay</span><span>XHTTP / gRPC / WS / H2</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-foot-link">
+            <a href="files/protocols.txt" target="_blank" rel="noopener">查看完整协议兼容与参数清单 →</a>
+          </div>
+        </article>
+
+        <!-- 卡片 E：系统环境一键自检 -->
+        <article class="bento-card spotlight reveal" style="--d:80ms">
+          <div class="card-top">
+            <div class="badge-icon sage"><svg><use href="#ic-check"/></svg></div>
+            <span class="card-tag">只检不改 · 一键跳系统页</span>
+          </div>
+          <h3>连接前系统环境一键自检</h3>
+          <p>自动核对官方 Claude 状态、空间一致性、时区与首选语言对照、定位/Wi-Fi/蓝牙扫描、主卡信息、通知与各品牌后台保活策略，点击即跳对应系统设置。</p>
+          <ul class="mini-checklist">
+            <li><i class="ck ok">✓</i> 官方包名 &amp; 所在空间核对</li>
+            <li><i class="ck ok">✓</i> 节点两位地区码对照时区语言</li>
+            <li><i class="ck warn">!</i> 定位 / 相机位置 / 后台省电引导</li>
+          </ul>
+        </article>
+
+        <!-- 卡片 F：独立工作资料 + Windows 助手 -->
+        <article class="bento-card spotlight reveal" style="--d:140ms">
+          <div class="card-top">
+            <div class="badge-icon terra"><svg><use href="#ic-work"/></svg></div>
+            <span class="card-tag">Work Profile · 可选隔离</span>
+          </div>
+          <h3>独立工作资料 &amp; 开源 Windows 助手</h3>
+          <p>在支持的手机上创建带公文包标记的独立工作资料。若该空间缺少应用商店而个人空间已有官方 Claude，可用随附开源 <code>Darrio-Work.zip</code> 借助系统已有能力添加，不携安装包、不迁移登录。</p>
+          <div class="card-foot-link">
+            <a href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-Work.zip"
+               data-download-file="Darrio-Work.zip"
+               data-download-size="13.0 KB"
+               data-download-sha="ea23558526585ae92228c3cc6465c3ca7039a73e25df4669b0943710247070ad">下载 Darrio-Work.zip (13 KB) ↓</a>
+          </div>
+        </article>
+
+        <!-- 卡片 G：本机加密与签名验证更新 -->
+        <article class="bento-card spotlight reveal" style="--d:200ms">
+          <div class="card-top">
+            <div class="badge-icon ink"><svg><use href="#ic-lock"/></svg></div>
+            <span class="card-tag">Keystore + AES-GCM</span>
+          </div>
+          <h3>本机加密存储、换机备份与签名更新</h3>
+          <p>节点、订阅与固定出口绑定全部使用本机硬件密钥加密。支持 ≥10 位口令导出 <code>.darrio</code> 加密备份；更新清单采用 <code>SHA256withRSA</code> 验签，谨防篡改。</p>
+          <div class="card-foot-link">
+            <a href="#verify-box">复制发布签名指纹 &amp; 更新清单 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 九页全彩 PDF 图文手册交互阅览器 ==================== -->
+    <section class="handbook-band" id="handbook">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">原版九页图文使用手册 · PDF</p>
+            <h2>第一次用？九页全彩图解，手把手带通。</h2>
+          </div>
+          <div class="handbook-head-actions">
+            <a class="btn btn-primary btn-sm btn-shimmer"
+               href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-guide.pdf"
+               data-download-file="Darrio-guide.pdf"
+               data-download-size="1.9 MB"
+               data-download-sha="ca9fe49cbcfe23fe3dc548779fbcc32f1418fa51aaaa5c747c9b4b4ff157d1e2">
+              <svg><use href="#ic-download"/></svg>
+              <span>一键下载 PDF 手册 (1.9 MB)</span>
+            </a>
+            <a class="btn btn-secondary btn-sm" href="files/Darrio-guide.pdf" target="_blank" rel="noopener">
+              <svg><use href="#ic-external"/></svg>
+              <span>浏览器在线打开 PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reader-shell reveal" id="pdf-reader">
+          <!-- 左侧：高清翻页画布 -->
+          <div class="reader-viewport">
+            <div class="reader-toolbar">
+              <div class="reader-pager-info">
+                <span class="page-badge" id="guide-page-num">01 / 09</span>
+                <span class="page-section" id="guide-page-cat">快速开始</span>
+              </div>
+              <div class="reader-tools">
+                <button class="tool-btn" id="guide-prev" aria-label="上一页" title="上一页 (←)">
+                  <svg><use href="#ic-prev"/></svg>
+                </button>
+                <button class="tool-btn" id="guide-next" aria-label="下一页" title="下一页 (→)">
+                  <svg><use href="#ic-next"/></svg>
+                </button>
+                <button class="tool-btn zoom-btn" id="guide-zoom" aria-label="全屏高清放大" title="全屏放大查看">
+                  <svg><use href="#ic-zoom"/></svg>
+                  <span>高清大图</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="reader-canvas" id="reader-canvas">
+              <button class="canvas-nav prev" id="canvas-prev" aria-label="上一页"><svg><use href="#ic-prev"/></svg></button>
+              <figure class="guide-sheet" id="guide-sheet">
+                <img id="guide-img" src="assets/guide/page-01.webp" alt="Darrio 安卓使用手册第 1 页：第一次使用 Darrio" width="1191" height="1684">
+              </figure>
+              <button class="canvas-nav next" id="canvas-next" aria-label="下一页"><svg><use href="#ic-next"/></svg></button>
+            </div>
+          </div>
+
+          <!-- 右侧：同步当前页结构化要点卡片（可复制、可速览） -->
+          <aside class="reader-sidebar">
+            <div class="sidebar-top">
+              <span class="kicker" id="guide-side-kicker">第 01 页要点速览</span>
+              <h3 id="guide-side-title">第一次使用 Darrio</h3>
+              <p class="side-lead" id="guide-side-lead">你需要一部支持安卓 APK 的手机、官方 Claude 客户端，以及自己可用的代理节点。Darrio 免费使用，无需注册。</p>
+            </div>
+
+            <ol class="guide-points" id="guide-points"></ol>
+
+            <div class="guide-callout" id="guide-callout">
+              <strong id="guide-note-title">先看清连接范围</strong>
+              <p id="guide-note-body">仅接管同一空间中官方 Claude 安卓应用的流量。二维码规则允许局域网和部分国内目标直连。服务商决定账号的使用条件，Darrio 无法保证账号一直可用。</p>
+            </div>
+
+            <div class="sidebar-kbd-hint">支持点击右侧页码或键盘 <kbd>←</kbd> <kbd>→</kbd> 翻页</div>
+          </aside>
+        </div>
+
+        <!-- 底部 9 页缩略图胶片条 -->
+        <div class="thumb-rail reveal" id="guide-thumbs" role="tablist" aria-label="手册页面快速跳转"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 内置 8 条原始分流规则 + 实时模拟扫描器 ==================== -->
+    <section class="section wrap" id="rules">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">逐字节锁定 · 1486 BYTES</p>
+          <h2>内置 8 条原始分流规则，<br class="mob-br">透明可查、不可篡改。</h2>
+        </div>
+        <p class="head-sub"><code>app/src/main/assets/routing-v2.json</code> 从上到下首次命中即执行（域名策略 <code>AsIs</code>），任何节点订阅或备份均无法覆盖。</p>
+      </div>
+
+      <div class="rules-layout">
+        <!-- 左侧：可点击模拟的 8 条规则流水线 -->
+        <div class="rules-panel reveal">
+          <div class="sim-bar">
+            <span class="sim-label"><svg><use href="#ic-bolt"/></svg> 流量模拟测试：</span>
+            <div class="sim-chips" id="sim-chips" role="group" aria-label="选择模拟请求测试分流命中">
+              <button class="sim-chip" data-sim="0">claude.ai · UDP 443</button>
+              <button class="sim-chip" data-sim="1">claude.ai · TCP 443</button>
+              <button class="sim-chip" data-sim="2">160.79.104.1</button>
+              <button class="sim-chip" data-sim="3">2607:6bc0::50</button>
+              <button class="sim-chip" data-sim="4">192.168.1.1</button>
+              <button class="sim-chip" data-sim="5">www.baidu.com</button>
+              <button class="sim-chip" data-sim="6">example.org:8080</button>
+            </div>
+          </div>
+
+          <div class="sim-result" id="sim-result" aria-live="polite">
+            点上方任意示例目标，观看 Darrio 按顺序扫描 8 条规则并实时命中决策。
+          </div>
+
+          <div class="rules-list" id="rules-list"></div>
+
+          <p class="rules-footnote">
+            <strong>透明边界：</strong>第 5 至 7 条严格遵循原始二维码允许直连；加密流量不一定能识别域名，实际结果取决于内核可见目标。系统撤销 VPN 后应用内阻断无法继续。
+          </p>
+        </div>
+
+        <!-- 右侧：公开核对二维码 & SHA-256 验真卡 -->
+        <aside class="rules-aside reveal" style="--d:120ms">
+          <div class="qr-card spotlight">
+            <div class="qr-frame">
+              <img src="assets/darrio-rules.png" width="220" height="220" alt="Darrio 原始分流核对二维码（仅含 1486 字节规则原文）" loading="lazy">
+            </div>
+            <h3>公开分流核对二维码</h3>
+            <p>由 1486 字节规则原文直接生成，<strong>不含任何节点、账号或个人背景</strong>。保存图片后在 Darrio「节点」页从相册打开，看到<strong>「原文一致」</strong>即验证通过。</p>
+
+            <div class="hash-box">
+              <div class="hash-head">
+                <span>routing-v2.json · SHA-256</span>
+                <button class="copy-mini" data-copy="be61afeabf0c952bd8b1b485fb782207c98cd09bd1d0ac6f999e128fcb9e7c57">
+                  <svg><use href="#ic-copy"/></svg><span>复制</span>
+                </button>
+              </div>
+              <code>be61afeabf0c952bd8b1b485fb782207c98cd09bd1d0ac6f999e128fcb9e7c57</code>
+            </div>
+
+            <div class="qr-actions">
+              <a class="btn btn-secondary btn-sm" href="files/Darrio-rules.png" download="Darrio-rules.png">
+                <svg><use href="#ic-qr"/></svg><span>保存核对二维码</span>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="files/routing-v2.json" download="routing-v2.json">
+                <svg><use href="#ic-download"/></svg><span>下载原始 JSON</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 全版本一键下载与安全校验中心 ==================== -->
+    <section class="download-band" id="download">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">正式签名发行 · v1.0.1 (BUILD 10001)</p>
+            <h2>选择适合你设备的安装包</h2>
+          </div>
+          <p class="head-sub">全部 APK 均已通过 v2 + v3 正式签名与 16 KB 页对齐校验。点击按钮由 GitHub Releases 原地直接开始下载。</p>
+        </div>
+
+        <!-- 主推双卡：ARM64 + Universal -->
+        <div class="dl-featured-grid reveal">
+          <div class="dl-card is-recommended spotlight">
+            <div class="dl-card-head">
+              <div>
+                <span class="dl-badge primary">绝大多数新款安卓手机推荐</span>
+                <h3>ARM64-v8a 正式版</h3>
+              </div>
+              <span class="dl-size">50.8 MB</span>
+            </div>
+            <p class="dl-desc">适配近 6 年绝大部分主流 64 位安卓手机，体积轻量，完整包含 16 KB 对齐原生库。</p>
+            <div class="dl-sha-row">
+              <code>SHA-256: d12e52b9…8740b27c6</code>
+              <button class="copy-mini" data-copy="d12e52b94a8108a4671619840fe311bb3ce242242ea254d1652756f8740b27c6">
+                <svg><use href="#ic-copy"/></svg><span>复制完整摘要</span>
+              </button>
+            </div>
+            <a class="btn btn-primary btn-shimmer dl-btn"
+               href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-arm64-v8a.apk"
+               data-download-file="Darrio-1.0.1-arm64-v8a.apk"
+               data-download-size="50.8 MB"
+               data-download-sha="d12e52b94a8108a4671619840fe311bb3ce242242ea254d1652756f8740b27c6">
+              <svg><use href="#ic-download"/></svg>
+              <span>一键下载 Darrio-1.0.1-arm64-v8a.apk</span>
+            </a>
+          </div>
+
+          <div class="dl-card spotlight">
+            <div class="dl-card-head">
+              <div>
+                <span class="dl-badge">全架构兼容 · 模拟器 / 未知机型</span>
+                <h3>Universal 通用版</h3>
+              </div>
+              <span class="dl-size">182.3 MB</span>
+            </div>
+            <p class="dl-desc">同时包含 ARM64、ARMv7、x86_64 与 x86 全部原生库，不确定处理器架构或安装报错时直接选此版。</p>
+            <div class="dl-sha-row">
+              <code>SHA-256: 9fba152f…b67931f4a</code>
+              <button class="copy-mini" data-copy="9fba152fb7bfd9154fc6303c9548c2f08a2b3788f987ab32934ee0db67931f4a">
+                <svg><use href="#ic-copy"/></svg><span>复制完整摘要</span>
+              </button>
+            </div>
+            <a class="btn btn-secondary dl-btn"
+               href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-universal.apk"
+               data-download-file="Darrio-1.0.1-universal.apk"
+               data-download-size="182.3 MB"
+               data-download-sha="9fba152fb7bfd9154fc6303c9548c2f08a2b3788f987ab32934ee0db67931f4a">
+              <svg><use href="#ic-download"/></svg>
+              <span>一键下载 Darrio-1.0.1-universal.apk</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 其余架构分包列表 -->
+        <div class="dl-extra-list reveal">
+          <div class="dl-row">
+            <div class="dl-row-main">
+              <strong>ARMv7 (armeabi-v7a)</strong>
+              <span>老款 32 位 ARM 安卓手机（本版仅完成静态验证）</span>
+            </div>
+            <div class="dl-row-meta">
+              <em>52.3 MB</em>
+              <button class="copy-mini" data-copy="ecf9299fc80fc3d5696a2e9a6ce3de3a92a84b5bfec4f7cd0a357d9c7ef52093"><svg><use href="#ic-copy"/></svg><span>SHA-256</span></button>
+              <a class="dl-row-btn" href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-armeabi-v7a.apk" data-download-file="Darrio-1.0.1-armeabi-v7a.apk" data-download-size="52.3 MB" data-download-sha="ecf9299fc80fc3d5696a2e9a6ce3de3a92a84b5bfec4f7cd0a357d9c7ef52093"><svg><use href="#ic-download"/></svg>下载</a>
+            </div>
+          </div>
+          <div class="dl-row">
+            <div class="dl-row-main">
+              <strong>x86_64</strong>
+              <span>64 位 x86 安卓模拟器 / Chromebook / 特殊设备</span>
+            </div>
+            <div class="dl-row-meta">
+              <em>54.1 MB</em>
+              <button class="copy-mini" data-copy="c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24"><svg><use href="#ic-copy"/></svg><span>SHA-256</span></button>
+              <a class="dl-row-btn" href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-x86_64.apk" data-download-file="Darrio-1.0.1-x86_64.apk" data-download-size="54.1 MB" data-download-sha="c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24"><svg><use href="#ic-download"/></svg>下载</a>
+            </div>
+          </div>
+          <div class="dl-row">
+            <div class="dl-row-main">
+              <strong>x86 (32 位)</strong>
+              <span>32 位 x86 安卓模拟器或旧款平板</span>
+            </div>
+            <div class="dl-row-meta">
+              <em>55.7 MB</em>
+              <button class="copy-mini" data-copy="320736f107e6970d22f81f992363d58ad24213a801f6d43087a9b760c92fb094"><svg><use href="#ic-copy"/></svg><span>SHA-256</span></button>
+              <a class="dl-row-btn" href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-x86.apk" data-download-file="Darrio-1.0.1-x86.apk" data-download-size="55.7 MB" data-download-sha="320736f107e6970d22f81f992363d58ad24213a801f6d43087a9b760c92fb094"><svg><use href="#ic-download"/></svg>下载</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 配套交付件 + 签名证书核验卡 -->
+        <div class="verify-card reveal" id="verify-box">
+          <div class="verify-top">
+            <div>
+              <h3>安全校验与配套交付件</h3>
+              <p>五个架构 APK 共用同一发布签名证书，安装前请独立核对证书指纹与文件 SHA-256。</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/wswzf/Darrio/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">
+              <svg><use href="#ic-github"/></svg><span>前往 GitHub Release v1.0.1</span>
+            </a>
+          </div>
+
+          <div class="cert-bar">
+            <div class="cert-label">正式发布证书 SHA-256 指纹</div>
+            <div class="cert-code-row">
+              <code>1a666ed3b2376c0996b035b8da57aeac9656bc0a680fcaa5eda9aa5ef907bc87</code>
+              <button class="btn btn-secondary btn-xs" data-copy="1a666ed3b2376c0996b035b8da57aeac9656bc0a680fcaa5eda9aa5ef907bc87">
+                <svg><use href="#ic-copy"/></svg><span>复制指纹</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="companion-links">
+            <a href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-guide.pdf" data-download-file="Darrio-guide.pdf" data-download-size="1.9 MB" data-download-sha="ca9fe49cbcfe23fe3dc548779fbcc32f1418fa51aaaa5c747c9b4b4ff157d1e2">📖 九页图文手册 PDF (1.9 MB)</a>
+            <a href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-Work.zip" data-download-file="Darrio-Work.zip" data-download-size="13.0 KB" data-download-sha="ea23558526585ae92228c3cc6465c3ca7039a73e25df4669b0943710247070ad">💼 Windows 工作资料助手 (13 KB)</a>
+            <a href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-source.zip" data-download-file="Darrio-1.0.1-source.zip" data-download-size="199.3 MB" data-download-sha="08a37110494880d96189ec1dcdd221a01ebf2780742a473f383023af421793e1">📦 完整可复现源码包 (199.3 MB)</a>
+            <a href="files/SHA256SUMS.txt" download="SHA256SUMS.txt">🔐 SHA256SUMS.txt</a>
+            <a href="files/release-public.pem" download="release-public.pem">🪪 公开签名证书 (.pem)</a>
+            <a href="files/protocols.txt" target="_blank" rel="noopener">📡 协议说明 (protocols.txt)</a>
+            <a href="files/TESTING.md" target="_blank" rel="noopener">🧪 完整测试报告 (TESTING.md)</a>
+            <a href="files/verification.json" target="_blank" rel="noopener">📋 验证记录 (verification.json)</a>
+          </div>
+
+          <div class="update-manifest-bar">
+            <span>在 Darrio「设置 → 关于 Darrio → 手动检查更新」中可粘贴本站签名更新清单：</span>
+            <button class="copy-mini" id="copy-manifest-btn"><svg><use href="#ic-copy"/></svg><span>复制清单地址</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 工程验收数据看板 + 15 组设备矩阵 ==================== -->
+    <section class="section wrap" id="verification">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">硬核实测 · 可复现构建</p>
+          <h2>不是口头承诺，全部用实测数据说话。</h2>
+        </div>
+        <a class="link-arrow" href="https://github.com/wswzf/Darrio/blob/main/docs/TESTING.md" target="_blank" rel="noopener noreferrer">
+          <span>在 GitHub 阅读完整测试报告</span>
+          <svg><use href="#ic-external"/></svg>
+        </a>
+      </div>
+
+      <div class="metrics-grid reveal">
+        <div class="metric-card spotlight">
+          <div class="metric-val"><span class="counter" data-target="15">0</span><em>组</em></div>
+          <strong>Android 8.0–17 全通</strong>
+          <p>含 Android 15 16 KB 页兼容镜像、ARM64 与双 Android 9 镜像</p>
+        </div>
+        <div class="metric-card spotlight">
+          <div class="metric-val"><span class="counter" data-target="39">0</span><em>项</em></div>
+          <strong>单元测试 100% 通过</strong>
+          <p>Android Lint 0 错误，覆盖规则完整性、状态机与加密存储</p>
+        </div>
+        <div class="metric-card spotlight">
+          <div class="metric-val"><span class="counter" data-target="46">0</span><em>例</em></div>
+          <strong>分流决策全命中</strong>
+          <p>本地应答服务逐条实测代理、直连、UDP 443 与 IPv6 阻断</p>
+        </div>
+        <div class="metric-card spotlight">
+          <div class="metric-val"><span class="counter" data-target="29">0</span><em>组</em></div>
+          <strong>协议双端收发通过</strong>
+          <p>含 20 次长响应、100 次连续加密请求及独立 Go Naïve 复测</p>
+        </div>
+        <div class="metric-card spotlight">
+          <div class="metric-val"><span class="counter" data-target="7">0</span><em>µs</em></div>
+          <strong>本地熔断开关中位数</strong>
+          <p>225 条实测记录，双空间异常冷启动连续 12 次正确保持阻断</p>
+        </div>
+        <div class="metric-card spotlight">
+          <div class="metric-val"><span class="counter" data-target="0">0</span><em>差异</em></div>
+          <strong>独立源码重建一致</strong>
+          <p>脱离私钥复现编译，5 个正式包 2,183 个非签名文件完全一致</p>
+        </div>
+      </div>
+
+      <!-- 可折叠 15 组设备矩阵 -->
+      <details class="matrix-accordion reveal">
+        <summary>
+          <span>查看全部 15 组 Android 8.0 – 17 模拟器验收矩阵</span>
+          <svg><use href="#ic-plus"/></svg>
+        </summary>
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Android 版本</th>
+                <th>API</th>
+                <th>运行架构</th>
+                <th>分辨率 / 密度</th>
+                <th>页大小</th>
+                <th>设备用例</th>
+                <th>正式版流程与摘要</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== 8. 常见问题 & 隐私边界 ==================== -->
+    <section class="faq-band" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-col reveal">
+          <p class="kicker">使用与兼容性</p>
+          <h2>常见问题</h2>
+          <div class="faq-list">
+            <details open>
+              <summary><span>提供代理节点或 Claude 账号吗？</span><svg><use href="#ic-plus"/></svg></summary>
+              <p>不提供。请自行准备合法可用的代理节点和官方 Claude 客户端。Darrio 免费、开源、无需注册，不捆绑任何客户端、账号或付费服务，也无法承诺账号绝对不受限制。</p>
+            </details>
+            <details>
+              <summary><span>会影响微信、支付宝或其他 App 吗？</span><svg><use href="#ic-plus"/></svg></summary>
+              <p>不会。应用只把同一空间的官方 <code>com.anthropic.claude</code> 加入 VPN。同一空间原有的其他 VPN 会被系统替换。若打开系统级「阻止未通过 VPN 的连接」，可能阻断同空间未入白名单的应用联网，建议在独立工作资料中开启该系统选项。</p>
+            </details>
+            <details>
+              <summary><span>为什么找不到已安装的 Claude？</span><svg><use href="#ic-plus"/></svg></summary>
+              <p>请在首页点「使用空间」，确认 Darrio 和 Claude 是否同在个人空间，或都带有工作资料公文包标记，并检查系统应用列表中 Claude 是否被停用。系统分身、网页版及其他非官方包名不在接管范围内。</p>
+            </details>
+            <details>
+              <summary><span>切换节点或关闭连接为什么要求「强行停止」？</span><svg><use href="#ic-plus"/></svg></summary>
+              <p>从最近任务划掉应用无法保证彻底结束进程，直接关 VPN 可能导致残留连接瞬间走本地直连。Darrio 先阻断流量，引导你到系统应用详情点「强行停止」，返回核对 <code>FLAG_STOPPED</code> 后再放行关闭或切换。</p>
+            </details>
+            <details>
+              <summary><span>工作资料里没有应用商店怎么办？</span><svg><use href="#ic-plus"/></svg></summary>
+              <p>如果新建的工作资料里没有商店，而个人空间已安装官方 Claude，可在可信电脑上下载开源的 <a class="inline-accent" href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-Work.zip" data-download-file="Darrio-Work.zip" data-download-size="13.0 KB" data-download-sha="ea23558526585ae92228c3cc6465c3ca7039a73e25df4669b0943710247070ad">Windows 工作资料助手 (Darrio-Work.zip)</a>，临时开启 USB 调试将同机已有应用添加到工作资料，用完请立即关闭 USB 调试。</p>
+            </details>
+            <details>
+              <summary><span>为什么国内直接点击下载偶尔偏慢？</span><svg><use href="#ic-plus"/></svg></summary>
+              <p>安装包直链托管于开源社区 GitHub Releases（单文件免费支持至 2 GB 且可公开核验校验值）。若当前运营商网络直连偏慢，建议切换网络或前往 <a class="inline-accent" href="https://github.com/wswzf/Darrio/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">GitHub Release v1.0.1</a> 获取对应架构安装包并核对 SHA-256。</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="privacy-col reveal" style="--d:120ms">
+          <p class="kicker">数据、权限与诚实边界</p>
+          <h2>隐私承诺与使用边界</h2>
+          <div class="privacy-stack">
+            <div class="privacy-item">
+              <h3>全部数据仅存本机</h3>
+              <p>无任何集中式后端、账号系统或统计埋点。节点、订阅与固定出口绑定全部使用本机硬件密钥（Android Keystore + AES-GCM）加密保存，连接记录最多留存 150 条且随时清空。</p>
+            </div>
+            <div class="privacy-item">
+              <h3>外部探测与按需授权</h3>
+              <p>出口与延迟检测默认经所选节点访问 <code>api.ipify.org</code> 与 Google 204 探测服务，DNS 默认以 DoH 发往 <code>1.1.1.1</code>（均可在设置内调整）。仅在主动开启「直连对照」、刷新订阅或手动检查更新时走本机网络。</p>
+            </div>
+            <div class="privacy-item">
+              <h3>诚实说明技术边界</h3>
+              <p>① 系统撤销 VPN 或强杀主进程后，应用无法独立维持阻断；② 照片洗白仅清除文件元数据，不会遮盖画面中可见的人脸、证件或文字；③ 当前实测在 15 组专用模拟器完成，各品牌真机后台省电策略与真实账号风控仍建议结合自身环境核验；④ Darrio 为独立开源工具，与 Anthropic 无隶属或授权关系。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. 尾屏号召（一键下载 + GitHub 入口） ==================== -->
+    <section class="final-cta wrap reveal">
+      <div class="final-cta-card">
+        <div class="final-cta-glow" aria-hidden="true"></div>
+        <img src="assets/darrio.svg" width="56" height="56" alt="Darrio" class="final-logo">
+        <h2>开源透明，立即开始使用 Darrio。</h2>
+        <p>下载正式签名版 APK，翻阅九页图文手册，或在 GitHub 审查每一行代码与可复现构建脚本。</p>
+        <div class="final-cta-actions">
+          <a class="btn btn-primary btn-shimmer magnetic"
+             href="https://github.com/wswzf/Darrio/releases/download/v1.0.1/Darrio-1.0.1-arm64-v8a.apk"
+             data-download-file="Darrio-1.0.1-arm64-v8a.apk"
+             data-download-size="50.8 MB"
+             data-download-sha="d12e52b94a8108a4671619840fe311bb3ce242242ea254d1652756f8740b27c6">
+            <svg><use href="#ic-download"/></svg>
+            <span>一键下载 ARM64 (50.8 MB)</span>
+          </a>
+          <a class="btn btn-secondary magnetic" href="https://github.com/wswzf/Darrio" target="_blank" rel="noopener noreferrer">
+            <svg><use href="#ic-github"/></svg>
+            <span>访问 GitHub 仓库</span>
+          </a>
+          <a class="btn btn-ghost magnetic" href="files/Darrio-guide.pdf" target="_blank" rel="noopener">
+            <svg><use href="#ic-book"/></svg>
+            <span>阅读 PDF 手册</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/darrio.svg" width="26" height="26" alt="">
+        <strong>Darrio</strong>
+        <span>v1.0.1 · app.darrio.guard</span>
+      </div>
+      <p class="footer-note">独立开源安卓工具，与 Anthropic 无隶属或授权关系。上游组件许可详见仓库 docs/third-party。</p>
+      <div class="footer-links">
+        <a href="https://github.com/wswzf/Darrio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/wswzf/Darrio/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="files/Darrio-guide.pdf" target="_blank" rel="noopener">使用手册 PDF</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 全屏 PDF 手册高清放大灯箱 -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="使用手册高清大图">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-bar">
+      <span id="lightbox-caption">01 / 09 · 第一次使用 Darrio</span>
+      <div class="lightbox-actions">
+        <button class="tool-btn" id="lb-prev" aria-label="上一页"><svg><use href="#ic-prev"/></svg></button>
+        <button class="tool-btn" id="lb-next" aria-label="下一页"><svg><use href="#ic-next"/></svg></button>
+        <a class="tool-btn" href="files/Darrio-guide.pdf" download="Darrio-guide.pdf" title="下载完整 PDF"><svg><use href="#ic-download"/></svg></a>
+        <button class="tool-btn" id="lb-close" aria-label="关闭大图"><svg><use href="#ic-close"/></svg></button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="手册大图">
+    </div>
+  </div>
+
+  <!-- 优雅全局 Toast / 下载启动反馈条 -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
