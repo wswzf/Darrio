@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Darrio</string>
+    <string name="profile_description">为工作资料内的 Claude 提供独立的网络连接。不会接管个人空间，不申请擦除或锁屏权限。</string>
+    <string name="access_description">仅比对前台窗口来源包名，判断进入或离开 Claude，不记录应用列表。未完成网络验证或连接中断时，遮挡其界面并提供安全退出入口。不会读取屏幕文字、聊天内容或模拟点击。</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FBF8F2</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FBF8F2</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorAccent">#C35430</item>
+    </style>
+</resources>

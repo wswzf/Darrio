@@ -1,0 +1,1 @@
+<network-security-config><domain-config><domain includeSubdomains="false">health.darrio.test</domain><domain includeSubdomains="false">pulse.darrio.test</domain><domain includeSubdomains="false">1.1.1.1</domain><trust-anchors><certificates src="@raw/darrio_test"/></trust-anchors></domain-config></network-security-config>

@@ -1,0 +1,2468 @@
+{
+  "version": "1.0.1",
+  "code": 10001,
+  "sha256": {
+    "universal": "9fba152fb7bfd9154fc6303c9548c2f08a2b3788f987ab32934ee0db67931f4a",
+    "armeabi-v7a": "ecf9299fc80fc3d5696a2e9a6ce3de3a92a84b5bfec4f7cd0a357d9c7ef52093",
+    "x86_64": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+    "x86": "320736f107e6970d22f81f992363d58ad24213a801f6d43087a9b760c92fb094",
+    "arm64-v8a": "d12e52b94a8108a4671619840fe311bb3ce242242ea254d1652756f8740b27c6"
+  },
+  "unitTests": {
+    "total": 39,
+    "suites": [
+      {
+        "name": "DomainTest",
+        "passed": 18
+      },
+      {
+        "name": "ExtraProtocolsTest",
+        "passed": 5
+      },
+      {
+        "name": "UpdatesTest",
+        "passed": 6
+      },
+      {
+        "name": "ValidationTest",
+        "passed": 10
+      }
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 20,
+    "hints": 1
+  },
+  "routingCases": [
+    {
+      "target": "claude.ai",
+      "network": "udp",
+      "port": 443,
+      "actual": "block",
+      "expected": "block"
+    },
+    {
+      "target": "192.168.4.1",
+      "network": "udp",
+      "port": 443,
+      "actual": "block",
+      "expected": "block"
+    },
+    {
+      "target": "www.google.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "160.79.104.1",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "160.79.111.254",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "2607:6bc0::50",
+      "network": "tcp",
+      "port": 443,
+      "actual": "block",
+      "expected": "block"
+    },
+    {
+      "target": "2607:6bc0:11::1",
+      "network": "tcp",
+      "port": 443,
+      "actual": "block",
+      "expected": "block"
+    },
+    {
+      "target": "10.1.2.3",
+      "network": "tcp",
+      "port": 443,
+      "actual": "direct",
+      "expected": "direct"
+    },
+    {
+      "target": "100.65.12.34",
+      "network": "tcp",
+      "port": 443,
+      "actual": "direct",
+      "expected": "direct"
+    },
+    {
+      "target": "192.168.0.14",
+      "network": "tcp",
+      "port": 443,
+      "actual": "direct",
+      "expected": "direct"
+    },
+    {
+      "target": "www.baidu.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "direct",
+      "expected": "direct"
+    },
+    {
+      "target": "223.5.5.5",
+      "network": "tcp",
+      "port": 443,
+      "actual": "direct",
+      "expected": "direct"
+    },
+    {
+      "target": "9.9.9.9",
+      "network": "tcp",
+      "port": 65535,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "unlisted.darrio.test",
+      "network": "tcp",
+      "port": 8080,
+      "actual": "direct",
+      "expected": "direct"
+    },
+    {
+      "target": "darrio-route-verification.example.org",
+      "network": "tcp",
+      "port": 8080,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "9.9.9.9",
+      "network": "udp",
+      "port": 5353,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.claude.ai",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.claude.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.clau.de",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.anthropic.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.claudeusercontent.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.claudemcpcontent.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.modelcontextprotocol.io",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.sentry.io",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.datadoghq.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "foo-browser-intake.test",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.growthbook.io",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.segment.io",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.siftscience.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.usefathom.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.hcaptcha.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.challenges.cloudflare.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.recaptcha.net",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.stripe.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.stripe.network",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.stripecdn.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.intercom.io",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.intercomcdn.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.withpersona.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.datadoghq-browser-agent.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.hexagon-analytics.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.segment.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.statsigapi.net",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.claude.site",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.cdnjs.cloudflare.com",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    },
+    {
+      "target": "sub.cdn.jsdelivr.net",
+      "network": "tcp",
+      "port": 443,
+      "actual": "proxy",
+      "expected": "proxy"
+    }
+  ],
+  "configurationLabels": [
+    "vpn openvpn",
+    "0 ssr",
+    "1 mierus",
+    "2 tuic",
+    "3 trusttunnel",
+    "4 shadowquic",
+    "5 sudoku",
+    "6 gost-relay",
+    "7 snell",
+    "8 snell",
+    "9 snell",
+    "10 snell",
+    "11 socks5",
+    "12 http",
+    "13 https",
+    "14 vmess",
+    "15 vless",
+    "16 vless",
+    "17 trojan",
+    "18 ss",
+    "19 ss",
+    "20 wireguard",
+    "21 masque",
+    "22 hysteria",
+    "23 hy2",
+    "24 tuic",
+    "25 anytls",
+    "26 shadowtls",
+    "27 socks4",
+    "28 socks4a",
+    "29 ssh",
+    "30 openconnect",
+    "31 naive+https",
+    "32 naive+quic",
+    "33 snell",
+    "34 snell",
+    "35 vmess",
+    "36 vless"
+  ],
+  "emulators": [
+    {
+      "api": 26,
+      "abi": "x86",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        8,
+        7,
+        9,
+        8,
+        8,
+        10,
+        8,
+        7,
+        8,
+        7,
+        17,
+        8,
+        8,
+        9,
+        8
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 76,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 94.965,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 26,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        56,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        7,
+        8,
+        8,
+        7,
+        7,
+        8,
+        7
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 76,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 91.0,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 26,
+      "abi": "arm64-v8a",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        13,
+        42,
+        20,
+        16,
+        48,
+        57,
+        18,
+        44,
+        48,
+        20,
+        15,
+        30,
+        30,
+        141,
+        165
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 464,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 304.346,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 27,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        9,
+        7,
+        8,
+        15,
+        7,
+        17,
+        7,
+        15,
+        7,
+        7,
+        7,
+        8,
+        8,
+        7,
+        8
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 95.411,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 28,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        8,
+        7,
+        7,
+        8,
+        9,
+        8,
+        8,
+        7,
+        10,
+        15,
+        8,
+        507,
+        507,
+        16,
+        7
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 76,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 97.327,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20,
+      "image": "AOSP r04"
+    },
+    {
+      "api": 28,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        8,
+        8,
+        8,
+        17,
+        15,
+        8,
+        7,
+        7,
+        9,
+        7,
+        8,
+        8,
+        8,
+        8,
+        7
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 96.173,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20,
+      "image": "Google APIs r11"
+    },
+    {
+      "api": 29,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 89.864,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 30,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 92.384,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 31,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        14,
+        16,
+        7,
+        7,
+        8,
+        6,
+        24,
+        7,
+        6,
+        10,
+        15,
+        10,
+        10,
+        12,
+        9
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 76,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 112.276,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 32,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 76,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 111.004,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 33,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 76,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 90.214,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 34,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 96.052,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 35,
+      "abi": "x86_64",
+      "pageBytes": 16384,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 97.663,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 36,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 88.679,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    },
+    {
+      "api": 37,
+      "abi": "x86_64",
+      "pageBytes": 4096,
+      "systemDns": true,
+      "datagramDns": true,
+      "dnsBlock": true,
+      "gateMicros": [
+        16,
+        8,
+        19,
+        9,
+        18,
+        11,
+        7,
+        7,
+        10,
+        10,
+        9,
+        13,
+        13,
+        26,
+        10
+      ],
+      "engineLoss": {
+        "blockedObservationMs": 77,
+        "blockedDns": true,
+        "resumedAfterVerification": true
+      },
+      "passed": 17,
+      "tests": [
+        "sanitizePhoto",
+        "scanAndExport",
+        "notificationForNewImage",
+        "privateStorage",
+        "imageAndFile",
+        "coldShareAfterLostConnection",
+        "refusesUngrantableContent",
+        "allDecisions",
+        "exchange",
+        "systemRevocationStopsProtection",
+        "tunnel",
+        "protocols",
+        "workerLossIsBlockedAndRequiresReverification",
+        "pausedRestartAndUnrelatedApp",
+        "configs",
+        "failedChangeKeepsSelection",
+        "transfer"
+      ],
+      "seconds": 92.831,
+      "ruleDecisions": 46,
+      "loadedConfigurations": 38,
+      "localExchanges": [
+        "SOCKS5-auth",
+        "HTTP-auth",
+        "Trojan",
+        "VLESS",
+        "VMess",
+        "VLESS-WS",
+        "SS",
+        "SS2022",
+        "Snell4",
+        "Snell5",
+        "Snell6",
+        "AnyTLS",
+        "Hysteria",
+        "Hysteria2",
+        "TUIC"
+      ],
+      "additionalProxyChecks": [
+        "socks5",
+        "http",
+        "socks4a"
+      ],
+      "openVpnFirstDatagramBytes": 14,
+      "largeResponses": 20
+    }
+  ],
+  "releaseColdStart": {
+    "api": 35,
+    "abi": "universal",
+    "profiles": 2,
+    "unreachableEndpoint": true,
+    "attempts": 12,
+    "blockedWithVpn": 12,
+    "mainSurvived": 12,
+    "previousAttempts": 6,
+    "previousPassed": 0
+  },
+  "workProfile": {
+    "api": 35,
+    "package": "app.darrio.guard",
+    "admin": "WorkAdmin",
+    "testOnlyTarget": true,
+    "separateStorage": true,
+    "helperSha256": "35cd1978273c68c9f99319b6101ec20f2b2dd537087a198b95d0ab8d57bdc367",
+    "checkOnly": true,
+    "rejectNoProfile": true,
+    "rejectMissingClient": true,
+    "cancelledWrongId": true,
+    "addedTarget": true,
+    "skipDuplicate": true,
+    "neverLaunched": true
+  },
+  "fileScan": {
+    "api": 35,
+    "cameraGranted": false,
+    "mediaLibraryGranted": false,
+    "systemFile": true,
+    "photoPicker": true,
+    "pngSha256": "1e964a9f200052e4dd31339055c52753f24a157cd8e68ee45d28449b1a320832"
+  },
+  "abiRecovery": {
+    "api": 35,
+    "misinstalled": "arm64-v8a",
+    "recovered": "universal",
+    "runningAbi": "x86_64",
+    "selectionPreserved": true
+  },
+  "releaseBlockCheckLegacy": {
+    "api": 26,
+    "abi": "x86",
+    "target": "无代码测试占位包",
+    "vpnWhileBlocked": true,
+    "vpnWhileWaiting": true,
+    "exitAfterStopCheck": true
+  },
+  "releaseBlockCheck": {
+    "api": 35,
+    "abi": "universal",
+    "target": "无代码测试占位包",
+    "vpnWhileBlocked": true,
+    "blockedAfterCancel": true,
+    "exitAfterStopCheck": true
+  },
+  "releaseScanAndExport": {
+    "api": 37,
+    "abi": "x86_64",
+    "simulatedCamera": true,
+    "enabled": 8,
+    "bytes": 1486,
+    "sha256": "be61afeabf0c952bd8b1b485fb782207c98cd09bd1d0ac6f999e128fcb9e7c57",
+    "matchesPhotoPayload": true
+  },
+  "releaseBackup": {
+    "api": 37,
+    "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+    "created": true,
+    "dynamicSaved": true,
+    "wrongPasswordPreservedPrevious": true,
+    "restoreCorrect": true,
+    "nodes": 3,
+    "temporaryBackupRemoved": true
+  },
+  "releaseUi": [
+    {
+      "api": 26,
+      "android": "8.0.0",
+      "screen": "720x1280",
+      "densityDpi": 320,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86",
+      "runningAbi": "x86",
+      "apkSha256": "320736f107e6970d22f81f992363d58ad24213a801f6d43087a9b760c92fb094",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 31.356,
+      "testArtifacts": {
+        "installedDebug": "09072b348deff21c42afc3ef950ff0bcfcb6410459adef4ffd484428979b7ec3",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 26,
+      "android": "8.0.0",
+      "screen": "720x1280",
+      "densityDpi": 320,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 33.475,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 26,
+      "android": "8.0.0",
+      "screen": "576x1024",
+      "densityDpi": 220,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "arm64-v8a",
+      "runningAbi": "arm64-v8a",
+      "apkSha256": "d12e52b94a8108a4671619840fe311bb3ce242242ea254d1652756f8740b27c6",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 65.071,
+      "testArtifacts": {
+        "installedDebug": "b2f62132db449c398b56d4464b9177d8baf97c24ffed51326dfea5c370330384",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 27,
+      "android": "8.1.0",
+      "screen": "720x1440",
+      "densityDpi": 320,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 38.529,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 28,
+      "android": "9",
+      "screen": "720x1404",
+      "densityDpi": 360,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "image": "AOSP r04",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 34.555,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 28,
+      "android": "9",
+      "screen": "720x1404",
+      "densityDpi": 360,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "image": "Google APIs r11",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 34.651,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 29,
+      "android": "10",
+      "screen": "864x1872",
+      "densityDpi": 384,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 32.041,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 30,
+      "android": "11",
+      "screen": "864x1920",
+      "densityDpi": 360,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 31.613,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 31,
+      "android": "12",
+      "screen": "900x1920",
+      "densityDpi": 360,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 30.841,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 32,
+      "android": "12",
+      "screen": "1200x1920",
+      "densityDpi": 300,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 31.035,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 33,
+      "android": "13",
+      "screen": "1080x2400",
+      "densityDpi": 440,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 32.937,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 34,
+      "android": "14",
+      "screen": "1080x2340",
+      "densityDpi": 420,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 36.432,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 35,
+      "android": "15",
+      "screen": "1080x2400",
+      "densityDpi": 420,
+      "pageBytes": 16384,
+      "kernelPageBytes": 4096,
+      "abi": "universal",
+      "runningAbi": "x86_64",
+      "apkSha256": "9fba152fb7bfd9154fc6303c9548c2f08a2b3788f987ab32934ee0db67931f4a",
+      "usedSourcePhoto": true,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 33.509,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 36,
+      "android": "16",
+      "screen": "1080x2400",
+      "densityDpi": 420,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 28.629,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    },
+    {
+      "api": 37,
+      "android": "17",
+      "screen": "864x1920",
+      "densityDpi": 336,
+      "pageBytes": 4096,
+      "kernelPageBytes": 4096,
+      "abi": "x86_64",
+      "runningAbi": "x86_64",
+      "apkSha256": "c193937b072131c7fee2f2eb615626309bffc964dd240bafe0abadaa593b8f24",
+      "usedSourcePhoto": false,
+      "passed": 1,
+      "tests": [
+        "signedReleaseImportAndRestart"
+      ],
+      "seconds": 34.015,
+      "testArtifacts": {
+        "installedDebug": "7bcd2e9639c4eb0f070ba3ed7939603a892283217153bd263ad1e1a24f97bb9b",
+        "test": "3174a683fd103335929542c8ec16180ca45e5738139bd19d310deb8b196d43cd",
+        "fixture": "4d016cbb17c80402db5fdb2a58f731cf0f4aafe11c6216e6d4e77a9d97417aed"
+      }
+    }
+  ],
+  "additionalTransports": [
+    {
+      "api": 26,
+      "abi": "x86",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.311
+    },
+    {
+      "api": 26,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.045
+    },
+    {
+      "api": 26,
+      "abi": "arm64-v8a",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 29.543
+    },
+    {
+      "api": 27,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.105
+    },
+    {
+      "api": 28,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.092,
+      "image": "AOSP r04"
+    },
+    {
+      "api": 28,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 4.886,
+      "image": "Google APIs r11"
+    },
+    {
+      "api": 29,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.046
+    },
+    {
+      "api": 30,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 4.987
+    },
+    {
+      "api": 31,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.703
+    },
+    {
+      "api": 32,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 4.891
+    },
+    {
+      "api": 33,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 4.644
+    },
+    {
+      "api": 34,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.135
+    },
+    {
+      "api": 35,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 5.155
+    },
+    {
+      "api": 36,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 4.883
+    },
+    {
+      "api": 37,
+      "abi": "x86_64",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 4.996
+    }
+  ],
+  "arm64AdditionalRepeats": [
+    {
+      "api": 26,
+      "abi": "arm64-v8a",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 29.007
+    },
+    {
+      "api": 26,
+      "abi": "arm64-v8a",
+      "localExchanges": [
+        "VMess-WS",
+        "Trojan-WS",
+        "VLESS-HTTPUpgrade",
+        "VMess-HTTPUpgrade",
+        "Trojan-HTTPUpgrade-TLS",
+        "VLESS-gRPC",
+        "VLESS-H2",
+        "VMess-H2",
+        "Trojan-H2",
+        "VMess-QUIC",
+        "VLESS-QUIC",
+        "SS-ChaCha20",
+        "Naive-HTTPS",
+        "Naive-QUIC"
+      ],
+      "passed": 1,
+      "tests": [
+        "exchange"
+      ],
+      "seconds": 29.279
+    }
+  ],
+  "repeatedTls": {
+    "api": 26,
+    "abi": "x86",
+    "hostNat": 50,
+    "reverse": 50,
+    "passed": 1,
+    "tests": [
+      "repeatedTlsChecks"
+    ],
+    "seconds": 4.292
+  },
+  "websiteWidths": [
+    1440,
+    1280,
+    1024,
+    820,
+    781,
+    768,
+    430,
+    390,
+    375,
+    360,
+    320
+  ],
+  "priorBuildRegressions": [
+    {
+      "android": "9",
+      "abi": "x86_64",
+      "image": "AOSP r04",
+      "prior": "进程加载时被系统终止，三项失败",
+      "current": "完整测试与附加收发通过"
+    },
+    {
+      "android": "8",
+      "abi": "arm64-v8a",
+      "prior": "Naïve QUIC 连接失败，Cronet 线程退出",
+      "current": "三次完整的附加收发通过"
+    },
+    {
+      "android": "15",
+      "abi": "x86_64",
+      "image": "16 KB 兼容镜像",
+      "prior": "连续分享时，多余的进度窗口关闭曾引发两次无响应",
+      "current": "改为当前面板内显示进度，连续六轮通过"
+    },
+    {
+      "android": "15",
+      "abi": "x86_64",
+      "image": "16 KB 兼容镜像",
+      "prior": "双空间不可达节点冷启动 6 次未能保留 VPN",
+      "current": "12 次均保留 VPN，正确阻断，主进程存活"
+    }
+  ],
+  "shareStress": {
+    "api": 35,
+    "abi": "universal",
+    "usedSourcePhoto": true,
+    "passes": 6,
+    "seconds": [
+      33.509,
+      34.566,
+      33.297,
+      32.839,
+      34.36,
+      34.235
+    ]
+  }
+}

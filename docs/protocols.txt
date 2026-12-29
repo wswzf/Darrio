@@ -1,0 +1,66 @@
+Darrio 1.0.1  ·  节点与协议说明
+适用 Android 8.0 及以上。模拟器和不确定处理器架构的设备建议选择通用版。Darrio 不附带节点、订阅或 Claude 账号。
+
+一、选择导入方式
+
+在「节点」点右上角加号，选择相机、相册、文件、粘贴、订阅或手动填写。图片和配置可以从其他应用分享给 Darrio。只读系统授予访问权的内容。凭据可能出现在剪贴板或截图里，请勿公开转发。
+
+• 单条链接、每行一条的文本及整段 Base64 编码的链接列表。特殊字符请按 URI 规则转义，IPv6 地址用方括号。
+• Clash/Mihomo YAML 的 proxies 列表、JSON 中的节点对象或数组、部分 Xray 出站和 sing-box 出站或端点。仅提取支持的节点字段。规则集、策略组、脚本、入站、DNS、自定义路由和链式拨号均不会覆盖内置配置。请先核对预览，未处理的专有字段可能被忽略。
+• WireGuard 单对端 INI 和 OpenVPN 内嵌配置。不要把带私钥的配置交给不受信任的应用。
+• HTTPS 订阅需用户主动添加或刷新。Darrio 直接访问订阅服务，服务商可见当前网络出口。请只用可信来源。取消订阅会移除地址，已导入的节点可以单独管理。
+• 常规导入上限约 4 MiB，单批解析至多 2048 条，节点库上限 512 个。使用链接时单条最长 65536 个字符。预览确认后才写入本机。
+• 只含八条分流规则的二维码用于核对原文，无法作为代理节点连接。用户提供的分流原文共 1486 字节，随安装包固化。
+
+二、协议与参数
+
+下列清单描述本版本实现的常见组合。各服务商对同名协议的参数、加密算法和链接格式可能不同。能识别配置、能启动内核、能连接指定服务器是三项不同的验证结果。每一种代理都需要相应的可用服务器。连接前请核对通信方式和证书。
+
+常用代理
+• VLESS：vless 链接、节点对象或 Xray 出站，支持 UUID、flow、encryption。REALITY 需要公钥 pbk，可携带 sni、fp、sid、spx 等字段。
+• VMess：vmess 编码对象或链接。使用 UUID 和 AEAD，拒绝非零 alterId。
+• Trojan：trojan 链接或节点对象，默认启用 TLS。
+• Shadowsocks：ss 链接和节点对象，支持内核识别的加密方式，包括 2022 系列。插件限定为 obfs-local 或 v2ray-plugin 的受限参数。
+• ShadowsocksR：ssr 编码链接或节点对象，需提供服务端相符的加密方法、协议和混淆参数。
+• SOCKS 4、4a、5：socks4、socks4a、socks5、socks。按服务端要求提供凭据。
+• HTTP 和 HTTPS 代理：建议手动填写主机、端口和认证信息。粘贴 HTTPS 地址时，要区分代理端点与订阅地址，代理链接请显式标注端口。普通 HTTP、SOCKS 等协议自身可能不加密，请按所用网络评估。
+
+安全传输与隧道
+• Hysteria 1 和 2：hysteria、hy、hysteria2 或 hy2。支持相应的认证、带宽、SNI 与部分混淆字段。每个节点只取一个端口。
+• TUIC 4 和 5：tuic4 或单令牌形式使用 v4，tuic 的 UUID 加密码形式使用 v5。拥塞控制等参数需与内核相符。
+• AnyTLS：anytls，密码与 TLS 服务器名。
+• ShadowTLS：shadowtls 或 shadow-tls。使用外层密码和 TLS 参数，同时提供内层 Shadowsocks 的 method 和 password。只支持此组合。
+• WireGuard：wg、wireguard 或单 Peer 配置。需要本地隧道地址、私钥、对端公钥及端点，可选预共享密钥、MTU、保活及三字节 reserved。使用用户空间隧道，不执行系统路由或外部命令。
+• MASQUE：masque，TLS 与 CONNECT-IP 对应的主机、路径和认证设置。
+• SSH：ssh 密码认证，需要 host_key 指定已核对的服务器主机公钥。未实现交互式授权。
+• Snell：snell，显式指定 version，默认 4。1、2、3、5 采用兼容适配器，5 使用上游 4 的兼容实现。4 支持 HTTP 或无混淆，6 需要 12 至 255 字节的密钥。具体版本需与服务端联调。
+• Naïve：naive、naive+https 或 naive+quic，要求用户名和密码。普通 naive 默认使用 HTTPS。节点对象可用 protocol 为 https、quic 或 quic 布尔字段指定模式。设置冲突时拒绝导入。只支持加密连接，不能从节点导入自定义证书。
+
+扩展类型
+• Mieru：mieru 或 mierus。单服务器、单端口、单个 TCP 或 UDP 传输，不接受自定义 traffic-pattern。
+• TrustTunnel：trusttunnel，用户名、密码及 TLS 服务器名，可选择 QUIC。
+• ShadowQUIC：shadowquic 或 sq，用户名、密码、TLS 参数和拥塞控制。
+• Sudoku：sudoku，基础加密配置，暂不支持自定义表、HTTP 掩码、特殊填充率或路径根等扩展。
+• GOST Relay：gost-relay，基本认证与可选 TLS。其他 GOST 隧道类型不在此项内。
+
+企业隧道
+• OpenVPN：单台服务器、TLS 客户端、TUN、TCP 或 UDP，配置上限 512 KiB。需内嵌 CA，使用成对的客户端证书与私钥或提供用户名和密码。拒绝外部文件、脚本、交互式私钥和多服务器配置。仅解析内核支持的指令，不能导入整个客户端环境。
+• OpenConnect：openconnect，HTTPS 及账号密码认证。适配 anyconnect、gp、fortinet、f5、pulse、nc 的基本字段，不启动外部浏览器认证或脚本。需要交互式单点登录、二次认证的网关可能无法使用。
+
+传输选项
+VLESS、VMess 和 Trojan 按节点支持 TCP/raw、WebSocket、HTTPUpgrade、gRPC、mKCP、XHTTP、HTTP/H2 或 QUIC 等传输。普通 HTTPUpgrade 由本地适配器收发，Xray 仍按二维码决定路由。使用 REALITY、VLESS 特殊加密或 flow 时保留 Xray 原生参数，服务端需支持相应组合。可组合的 TLS、REALITY、flow 等参数取决于内核和服务端。禁止跳过服务器证书校验。在不确定服务商配置时优先用完整链接导入。代理链路自身使用的 UDP 与内置规则拦截的应用层 UDP 目的端口 443 分属两个处理阶段。
+
+三、使用边界
+
+• 固定出口会在连接校验成功后保存观察到的出口 IP。若之后检测到变化，会暂停转发。动态出口允许同一节点变更 IP，仍要经过健康检查。两者都无法迫使服务商提供固定公网 IP，单次探测也不能证明每个业务请求的出口相同。
+• 同一用户空间中只将官方 Claude 包加入 VPN。外部浏览器、第三方登录应用、系统服务以及其他用户空间均不随它接管。工作资料中需独立安装、配置并授权。
+• 分流按原二维码先后匹配。第 1 条阻断 UDP 443，第 2、3 条走代理，第 4 条阻断两个指定 IPv6 网段，第 5 至 7 条允许局域网、共享地址段、内网及国内域名和国内 IP 直连，最后一条为代理兜底。域名是否可识别和地址数据版本会影响实际匹配。
+• 本版本未穷尽私有协议和全部变体。页面提示不支持时请核对服务商参数。请勿为了导入而关闭证书校验或把密钥发给他人。
+
+四、怎样读本版本的验证结果
+
+• 已有本地双端收发记录的组合包括 SOCKS5 和 HTTP 认证代理，VLESS、VMess、Trojan 的常见传输，Shadowsocks 和 2022，Snell 4、5、6，AnyTLS，Hysteria 1、2，TUIC 5 以及 Naïve HTTPS 和 QUIC。不同传输组合会重复使用同一个协议名。详细组合以同目录 TESTING.md 为准。
+• 另有 SOCKS4a 等普通代理探测，以及 OpenVPN 首个 UDP 数据报的发送记录。后一项不涵盖远程登录、证书协商或企业内网访问。
+• 其他条目按已实现的配置范围使用，尚未完成全部服务端联调。网关需要交互式登录、硬件令牌、自定义脚本或服务商专用插件时，请先核对兼容性。
+• 新版使用独立的 Go 客户端处理 Naïve，两份 Android 9 镜像和 Android 8.0 ARM64 环境的复测记录见测试报告。请在遇到兼容问题时核对系统版本和架构，保留界面提示，不要关闭系统保护。
+

@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only the isolated SDK 26-28 MediaStore test writes a synthetic source photo. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+    <queries><package android:name="app.darrio.fixture"/></queries>
+    <application android:networkSecurityConfig="@xml/probe_security">
+        <provider android:name=".LabProvider" android:authorities="app.darrio.guard.dev.lab" android:grantUriPermissions="true" android:exported="false">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/fixture_paths"/>
+        </provider>
+    </application>
+</manifest>

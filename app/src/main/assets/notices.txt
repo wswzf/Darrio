@@ -1,0 +1,37 @@
+Darrio 1.0.1
+这是独立的安卓工具，与 Anthropic 和各内核项目均无隶属或授权关系。Claude 名称用于说明支持的应用。
+
+网络组件
+AndroidLibXrayLite 26.12.22（LGPL-3.0）
+https://github.com/2dust/AndroidLibXrayLite/releases/tag/v26.12.22
+Darrio 的 x86_64 版使用上述源码和 Go 1.27.5 重新构建。仅修正 Android 兼容镜像下运行库的内存页大小探测，详见源码中的 scripts/rebuild-xray.py。其他架构沿用上游文件。
+
+Xray-core cb0b20ee851d（MPL-2.0）
+https://github.com/XTLS/Xray-core/tree/cb0b20ee851d
+
+sing-box 1.14.11（GPL-3.0 或更新版本）
+Copyright (C) 2022 by nekohasekai
+https://github.com/SagerNet/sing-box/releases/tag/v1.14.11
+本应用单独启动其命令行进程。2026-12-28 增加与主进程同步退出的检查，重新编译以适配 16 KB 内存页。
+配套项目包括 WireGuard、gVisor 及 Go 标准库。Naïve 由单节点适配器实现。
+2026-12-28 在构建副本中为 SagerNet/sing 7151e5119da6 选用上游逐包收发实现，兼容部分旧版 Android 的 UDP 接口。随包提供原始依赖源码和构建修改。
+https://github.com/SagerNet/sing/tree/7151e5119da6
+
+单节点扩展适配器（GPL-3.0）
+使用 MetaCubeX/mihomo 1.19.36 的出站协议实现和 MetaCubeX/sing 0.5.11。Darrio 的本地适配代码、依赖版本、对应源码与构建脚本随源码包提供。
+https://github.com/MetaCubeX/mihomo/tree/v1.19.36
+Naïve HTTPS 和 QUIC 使用 MetaCubeX/naiveproxy-go b6ff08cb6b1f。随附上游源码及 Chromium、QUICHE 等组件的许可说明。
+https://github.com/MetaCubeX/naiveproxy-go/tree/b6ff08cb6b1f
+https://github.com/MetaCubeX/sing/tree/v0.5.11
+
+离线数据
+AndroidLibXrayLite 随附 Loyalsoldier/v2ray-rules-dat、Loyalsoldier/geoip 和 v2fly/domain-list-community 的离线数据。未自行改写数据条目。
+https://github.com/Loyalsoldier/v2ray-rules-dat
+https://github.com/Loyalsoldier/geoip
+https://github.com/v2fly/domain-list-community
+This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com/.
+
+应用组件
+AndroidX、Jetpack Compose、CameraX、Material Icons、Kotlin 及协程、ZXing、OkHttp、Okio、SnakeYAML 等组件按各自许可使用。版本、版权和许可原文见 APK 的 assets/licenses 以及配套源码包内的 docs/third-party。
+
+组件按原样提供。完整再构建说明、网络组件源码和本地修改随源码包一同分发，可从分发站的「源码与许可」下载。

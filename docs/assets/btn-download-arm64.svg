@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="54" viewBox="0 0 276 54" role="img" aria-label="一键下载安卓正式版 ARM64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9532e"/>
+      <stop offset="100%" stop-color="#a6391b"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="274" height="52" rx="26" fill="url(#bg)" stroke="#8b2e14" stroke-width="1"/>
+  <g transform="translate(24, 16)" fill="none" stroke="#fffaf2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 2v13"/>
+    <path d="M6 10l5 5 5-5"/>
+    <path d="M3 18h16"/>
+  </g>
+  <text x="55" y="25" fill="#fffaf2" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, system-ui, sans-serif" font-size="14.5" font-weight="700">一键下载安卓版 (ARM64)</text>
+  <text x="55" y="42" fill="#fde5d7" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, system-ui, sans-serif" font-size="11" font-weight="500">v1.0.1 正式签名 · 50.8 MB · 推荐主力机</text>
+</svg>

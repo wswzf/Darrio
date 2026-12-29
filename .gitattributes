@@ -1,0 +1,8 @@
+app/src/main/assets/routing-v2.json -text
+*.bat text eol=crlf
+*.sh text eol=lf
+gradlew text eol=lf
+*.so binary
+*.aar binary
+*.png binary
+
